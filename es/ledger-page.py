@@ -20,6 +20,7 @@ css += """
 .it{grid-template-columns:72px minmax(0,1fr)}
 .lv{display:block;font-size:.72rem;color:var(--mute)}
 .it,h2,h3{scroll-margin-top:100px}
+@media (max-width:600px){.it,h2,h3{scroll-margin-top:190px}}
 .ko{font-weight:650;line-height:1.45}
 .sp{font-family:var(--display);font-size:1.08rem;line-height:1.5;margin:2px 0 0}
 .sp mark{background:var(--accent-bg);color:var(--accent);font-weight:700;border-radius:4px;padding:0 3px}
@@ -72,18 +73,22 @@ def notes(x):
 
 groups = [it for it in led['items'] if any(r['id'] in mine for r in it['rungs'])]
 n = sum(1 for it in groups for r in it['rungs'] if r['id'] in mine)
-P = ['<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>스페인어 판 원장 직검수</title><meta name="claude:viewport-fit-sides" content="cover">',
+SEARCH = ('스페인어 학습 게임의 표현 원장을 검수하는 페이지다. 칸마다 한국어 문장, 중남미 스페인어 문장, 빈칸 낱말, '
+          '대체 정답, 문법 지도 번호, 해설 후보가 한 줄씩 있고 줄마다 댓글을 단다. 묶음 이동 막대가 위에 붙은 긴 표 같은 목록이다. '
+          '번역 검수표, 교재 원고 대조표라고도 할 수 있다.')
+P = ['<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
+     f'<title>스페인어 판 원장 직검수</title><meta name="claude:search" content="{e(SEARCH)}">',
      '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap">',
-     f'<style>{css}</style><div class="wrap">',
+     f'<style>{css}</style></head><body><div class="wrap">',
      f'<h1>{e(es["name"])} · {" · ".join(sorted({r["id"].split("-")[0] for r in es["rungs"]}))}</h1>',
      f'<p class="sub">{e(es["version"])} · {e(es["date"])} · Claude 초안 · {len(groups)}항목 {n}칸 / 원장 585칸 · 고유 층 {len(es.get("own", []))}</p>',
      f'<p class="about">{e(es["about"])}</p>',
      '<details class="rules" open><summary>봐 줄 것</summary><ul>'
-     '<li><b>F1은 받았다</b>(26.11.21 "마음에 듭니다"). <a href="#g-F2">F2 태도·감정</a> 154칸과 <a href="#g-F3">F3 일 시키기</a> 60칸이 직검수 대기다.</li>'
-     '<li><b>성이 드러나는 \'나\'.</b> 남성·여성 두 줄로 적었다(Estoy cansado / cansada). 둘 다 정답이고, 화면에는 처음 시작할 때 고른 \'남자 / 여자\'의 꼴이 보인다.</li>'
-     '<li><b>F3 부탁·허락.</b> A 칸의 \'-세요\'는 명령보다 poder 물음(¿Puede abrir la ventana, por favor?)이나 tú 꼴로 썼다. usted 명령(Abra, Siéntese)은 B1에 나오므로 해설·대체 정답에 둔다.</li>'
-     '<li><b>관용 표현.</b> 한국어와 그림이 같은 것을 골랐다: 쥐구멍 → que me trague la tierra(F2-55C), 꿈에도 → ni en sueños(F2-10C), 면목이 없다 → no tengo cara(F3-24C). 어렵거나 어색하면 댓글로.</li>'
-     '<li><b>빈칸과 대체 정답.</b> 한국어 뜻대로 그 자리에 들어가 맞는 말은 정답으로 받는다. 판단 담당(judge) 검수로 F2 19칸, F3 10칸을 고쳤다.</li>'
+     '<li><b>F1은 받았다</b>(26.11.21 "마음에 듭니다"). <a href="#g-F2">F2</a> 154칸, <a href="#g-F3">F3</a> 60칸, <a href="#g-F4">F4 사교</a> 99칸이 직검수 대기다.</li>'
+     '<li><b>F4 사교의 갈래.</b> 스페인어에 정해진 말이 따로 있으면 대응(안녕하세요 → buenos días·tardes·noches, 건배 → ¡Salud!), 없으면 풀어 말함(잘 먹었습니다 → Estaba todo buenísimo, 다녀왔습니다 → ¡Ya llegué!)이다. 잘 먹겠습니다 → ¡Buen provecho!는 방향이 반대라 해설에 적었다.</li>'
+     '<li><b>성이 드러나는 \'나\'.</b> 남성·여성 두 줄로 적었다(Estoy cansado / cansada). 둘 다 정답이고, 화면에는 처음 시작할 때 고른 \'남자 / 여자\'의 꼴이 보인다. 듣는 사람의 성(lo/la, ocupado/a)은 되도록 피했다.</li>'
+     '<li><b>F3 부탁·허락.</b> A 칸의 \'-세요\'는 명령보다 poder 물음(¿Puede abrir la ventana, por favor?)이나 tú 꼴로 썼다. usted 명령은 B1에 나오므로 해설·대체 정답에 둔다.</li>'
+     '<li><b>빈칸과 대체 정답.</b> 한국어 뜻대로 그 자리에 들어가 맞는 말은 정답으로 받는다. 판단 담당(judge) 검수로 F2 19칸, F3 10칸, F4 14칸을 고쳤다.</li>'
      '<li>고칠 문장은 그 줄 댓글로. 귤빛 칸이 빈칸 낱말이다.</li></ul></details>',
      '<details class="rules"><summary>쓰는 규칙</summary><ul>' + ''.join(f'<li>{e(r)}</li>' for r in es['rules']) + '</ul></details>']
 gs = []
@@ -124,6 +129,6 @@ P.append("""<script>
     });
   });
 })();
-</script>""")
+</script></body></html>""")
 out.write_text('\n'.join(P), encoding='utf-8')
 print(out)

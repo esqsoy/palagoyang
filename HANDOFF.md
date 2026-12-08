@@ -89,9 +89,19 @@
   - 보카고양 FABLE은 학생용이라 C1 그대로(영신).
   - 4층 분야 고급어는 FÁBULA 다음 고양공유 일. Wikidata(CC0)로 개념 목록을 짜고, 몸·의료 분야로 먼저 시험한다(Claude 안).
   - 탄고고양·보카고양 PRINCIPLES 0절의 "C1까지의 기본 단어 풀" 문장은 그쪽 세션에서 고친다. 탄고고양 物語도 C2까지가 된다(JLPT 뒤).
-- **2단계를 시작했다: 원장 585칸의 스페인어 문장(26.11.09, 영신 "우리 작업으로 돌아오자").** 판 원장 [es/expressions-es.json](es/expressions-es.json) 0.1에 F1(사실 정보 주고받기) 32항목 60칸을 시범으로 썼고, **영신이 받았다**(26.11.21 "마음에 듭니다", 댓글 없음). 0.2에 F2(태도·감정) 58항목 154칸을 더했다(26.11.21). 0.3에 F3(일 시키기) 24항목 60칸을 더했다(26.11.24). **F2·F3는 영신 직검수 대기**(같은 페이지, 영신은 F2 검수 전에 F3로 넘어가자고 했다).
+- **2단계를 시작했다: 원장 585칸의 스페인어 문장(26.11.09, 영신 "우리 작업으로 돌아오자").** 판 원장 [es/expressions-es.json](es/expressions-es.json) 0.1에 F1(사실 정보 주고받기) 32항목 60칸을 시범으로 썼고, **영신이 받았다**(26.11.21 "마음에 듭니다", 댓글 없음). 0.2에 F2(태도·감정) 58항목 154칸을 더했다(26.11.21). 0.3에 F3(일 시키기) 24항목 60칸, 0.4에 F4(사교) 44항목 99칸을 더했다(26.12.08). 모두 373칸이다. **F2·F3·F4는 영신 직검수 대기**(같은 페이지, 영신은 F2 검수 전에 F3로 넘어가자고 했다).
   - F2: 성 두 꼴 17칸, 대체 정답 든 칸이 모두 43, counterpart 2(체념 F2-54). 판단 담당(judge) 검수로 19칸을 고쳤다(대부분 대체 정답, F2-51C 빠진 내용, F2-34C 에스파냐 색, F2-52C 듣는 사람 성, F2-53B 칸 수준). 그 뒤 Claude가 대체 정답 12칸을 더 넣었다.
   - F3: A 칸 '-세요' 부탁은 poder 물음(¿Puede abrir la ventana, por favor?)이나 tú 꼴로 쓰고 usted 명령은 해설·대체 정답에 둔다. 듣는 사람 성은 피했다(conmigo, cara de cansancio, ¿Necesita ayuda?). counterpart 3(F3-17 ¡Ánimo!). judge 검수 10칸 반영(대체 정답 7, F3-07A 빈칸 Vamos로, F3-19C 어색한 con lo lejos que vino → Viniendo de tan lejos, F3-11A 차 이름 변종 note).
+  - F4: counterpart 42, paraphrase 8(잘 먹었습니다·다녀오겠습니다·수고하셨습니다·잘 부탁드립니다·다녀왔습니다·어서 와요). 갈래는 pragmatics 시범 분류를 따랐다. F4-43(말 놓기 tutear)만 검수로 counterpart로 바꿨다. judge 16칸 가운데 14칸을 반영했다:
+    - 대체 정답 넣고 빼기 7칸
+    - F4-32C en las narices
+    - F4-19B 본문 plática → conversación(변종)
+    - F4-23 Cuento con ustedes → Cuento con su apoyo(윗사람 말투)
+    - F4-21C, F4-44C me da pena → vergüenza(지역 한정)
+  - judge 지적 가운데 받지 않은 것:
+    - F4-10C를 paraphrase로: 그 칸이 하는 일은 소개라서 same으로 두고, 뒤 문장만 풀어 말함으로 note에 밝혔다.
+    - F4-24A Pase가 usted 명령이라는 지적: 이미 A1 덩어리 목록에 있다.
+  - 직검수 페이지 올리기 도구가 바뀌었다(26.12.08). 지금은 claude-artifacts `publish_files`를 쓴다. 이 페이지의 slug는 `5848feb0-4a68-411c-a513-79f28b36fc1a`이고, 올리기 전에 `get_artifact`로 base_version을 받는다. 그래서 ledger-page.py가 완성된 HTML 문서(<!DOCTYPE>·claude:search 메타)를 낸다.
   - 칸마다: 갈래, 스페인어 문장, 빈칸 낱말, 대체 정답, 쓴 문법 id, 덩어리, 해설 후보. 고유 층 둘째 꼴 3개(Mi nombre es…, ¿Cuál es tu nombre?, ¿A qué te dedicas?).
   - 쓰는 규칙(파일 `rules`): 높임(-시-·-세요·성함)은 usted, 해요체는 tú. 문법 짜임만 달라도 같은 상황이면 same. 빈칸에 같은 뜻으로 들어가는 말은 대체 정답. 원장 장소·음식은 그대로.
   - 검사 `python3 -I es/ledger-check.py`(칸 id·빈칸·문법 id·칸 수준과 문법 띠), 직검수 페이지 `python3 -I es/ledger-page.py <out.html>` → https://claude.ai/artifact/BuJjt34KCbgTw7TKcc6xPB (칸마다 댓글).
