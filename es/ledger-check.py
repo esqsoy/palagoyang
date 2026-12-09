@@ -3,6 +3,7 @@
 
 - 칸 id가 공통 원장(goyang-common/expressions.json)에 있고 겹치지 않는가
 - 갈래(kind)가 다섯 가운데 하나인가
+- 풀어 말한 칸(paraphrase, 또는 해설에 '풀어 말'이 있는 칸)의 해설에 '관용 표현이 아니'가 있는가(영신 26.12.09)
 - 빈칸 낱말이 문장(es, es_f)에 낱말째로 있는가(대소문자는 가리지 않고 악센트는 가린다)
 - 문법 id·덩어리가 문법 지도(es/grammar-map.json)에 있는가
 - 칸 수준과 쓴 문법의 띠가 맞는가: A 칸은 A2까지, B 칸은 B2까지 (넘으면 경고. 판단은 사람이 한다)
@@ -19,6 +20,7 @@ es = json.loads((ROOT / 'es' / 'expressions-es.json').read_text(encoding='utf-8'
 gm = json.loads((ROOT / 'es' / 'grammar-map.json').read_text(encoding='utf-8'))
 
 KINDS = {'same', 'counterpart', 'paraphrase', 'none-situation', 'none-silence'}
+NOFIX = '관용 표현이 아니'
 ORDER = ['0', 'A1', 'A2', 'B1', 'B2', 'C1', 'C2']
 CEIL = {'A': 'A2', 'B': 'B2', 'C': 'C2'}
 rung_ko = {r['id']: (r['level'], r['ko']) for it in led['items'] for r in it['rungs']}
@@ -65,6 +67,10 @@ for r in es['rungs']:
     seen.add(i)
     if r.get('kind') not in KINDS:
         err.append(f'{i}: 갈래 {r.get("kind")}')
+    # 정해진 말이 없는 칸(rules): 풀어 말한 문장이 관용 표현으로 오해되지 않게 해설을 꼭 단다
+    n = r.get('note', '')
+    if (r.get('kind') == 'paraphrase' or '풀어 말' in n) and NOFIX not in n:
+        err.append(f'{i}: 풀어 말한 칸인데 해설에 "{NOFIX}…"(쓴 문장도 정해진 말이 아니다)가 없다')
     check_entry(i, r)
     top = max((gram.get(g, '0') for g in r.get('grammar', [])), key=ORDER.index, default='0')
     ceil = CEIL[i[-1]]

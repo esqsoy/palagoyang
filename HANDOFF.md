@@ -101,6 +101,7 @@
   - judge 지적 가운데 받지 않은 것:
     - F4-10C를 paraphrase로: 그 칸이 하는 일은 소개라서 same으로 두고, 뒤 문장만 풀어 말함으로 note에 밝혔다.
     - F4-24A Pase가 usted 명령이라는 지적: 이미 A1 덩어리 목록에 있다.
+  - **0.4.1(26.12.09): 풀어 말한 칸은 해설을 꼭 단다(영신 "잘 먹었습니다 같은건 스페인어에 없잖아 … 관용표현으로 오해될 소지가 있어 이런건 꼭 해설을 달자").** paraphrase 8칸과 F4-10C의 해설에 '정해진 말이 없다 · 이 문장도 관용 표현이 아니다 · 다르게 말하는 법'을 적었다. 파일 rules와 PRINCIPLES 0-1 6번 ①에 규칙으로 두고, ledger-check가 paraphrase 칸이나 해설에 '풀어 말'이 있는 칸에서 '관용 표현이 아니'를 찾는다. F5부터도 같다. 함께 F4-23B의 trabajar juntos(성이 드러남)를 trabajar con ustedes로 고쳤다.
   - 직검수 페이지 올리기 도구가 바뀌었다(26.12.08). 지금은 claude-artifacts `publish_files`를 쓴다. 이 페이지의 slug는 `5848feb0-4a68-411c-a513-79f28b36fc1a`이고, 올리기 전에 `get_artifact`로 base_version을 받는다. 그래서 ledger-page.py가 완성된 HTML 문서(<!DOCTYPE>·claude:search 메타)를 낸다.
   - 칸마다: 갈래, 스페인어 문장, 빈칸 낱말, 대체 정답, 쓴 문법 id, 덩어리, 해설 후보. 고유 층 둘째 꼴 3개(Mi nombre es…, ¿Cuál es tu nombre?, ¿A qué te dedicas?).
   - 쓰는 규칙(파일 `rules`): 높임(-시-·-세요·성함)은 usted, 해요체는 tú. 문법 짜임만 달라도 같은 상황이면 same. 빈칸에 같은 뜻으로 들어가는 말은 대체 정답. 원장 장소·음식은 그대로.

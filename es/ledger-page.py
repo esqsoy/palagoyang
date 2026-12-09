@@ -86,6 +86,7 @@ P = ['<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="vie
      '<details class="rules" open><summary>봐 줄 것</summary><ul>'
      '<li><b>F1은 받았다</b>(26.11.21 "마음에 듭니다"). <a href="#g-F2">F2</a> 154칸, <a href="#g-F3">F3</a> 60칸, <a href="#g-F4">F4 사교</a> 99칸이 직검수 대기다.</li>'
      '<li><b>F4 사교의 갈래.</b> 스페인어에 정해진 말이 따로 있으면 대응(안녕하세요 → buenos días·tardes·noches, 건배 → ¡Salud!), 없으면 풀어 말함(잘 먹었습니다 → Estaba todo buenísimo, 다녀왔습니다 → ¡Ya llegué!)이다. 잘 먹겠습니다 → ¡Buen provecho!는 방향이 반대라 해설에 적었다.</li>'
+     '<li><b>정해진 말이 없는 칸은 해설을 꼭 단다</b>(26.12.09). 풀어 말한 문장(Estaba todo buenísimo)이 관용 표현으로 오해되지 않게, 스페인어에 정해진 말이 없다는 것, 쓴 문장도 흔히 하는 말 가운데 하나라는 것, 다르게 말하는 법을 적었다. <a href="#F4-13A">F4-13A</a>·14A·17B·23ABC·27A·28A와 F4-10C 아홉 칸. 같이 일하다의 juntos는 성이 드러나서 F4-23B를 trabajar con ustedes로 고쳤다.</li>'
      '<li><b>성이 드러나는 \'나\'.</b> 남성·여성 두 줄로 적었다(Estoy cansado / cansada). 둘 다 정답이고, 화면에는 처음 시작할 때 고른 \'남자 / 여자\'의 꼴이 보인다. 듣는 사람의 성(lo/la, ocupado/a)은 되도록 피했다.</li>'
      '<li><b>F3 부탁·허락.</b> A 칸의 \'-세요\'는 명령보다 poder 물음(¿Puede abrir la ventana, por favor?)이나 tú 꼴로 썼다. usted 명령은 B1에 나오므로 해설·대체 정답에 둔다.</li>'
      '<li><b>빈칸과 대체 정답.</b> 한국어 뜻대로 그 자리에 들어가 맞는 말은 정답으로 받는다. 판단 담당(judge) 검수로 F2 19칸, F3 10칸, F4 14칸을 고쳤다.</li>'
